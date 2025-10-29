@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Font Analyzer - Page Fonts",
+  "version": "0.1.0",
+  "description": "Lists fonts used on the current page. Select and copy font-families from the popup.",
+  "action": {
+    "default_title": "Page Fonts",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Page Fonts</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { 
+        font-family: Arial, sans-serif; 
+        width: auto;
+        min-width: 1500px;
+        padding: 12px; 
+        margin: 0;
+        background: #f5f5f5;
+      }
+      h1 { font-size: 16px; margin: 0 0 8px 0; color: #333; }
+      #filter { width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #ddd; border-radius: 4px; }
+      #fonts { margin-top: 8px; max-height: 500px; overflow-y: auto; border: 1px solid #ddd; }
+      .group-header { 
+        background: #e8f4f8; 
+        padding: 8px 4px; 
+        font-weight: bold; 
+        border-bottom: 1px solid #ccc;
+        position: sticky;
+        top: 0;
+        color: #333;
+      }
+      .font-row { 
+        display: flex; 
+        align-items: center; 
+        gap: 8px; 
+        padding: 8px 4px; 
+        border-bottom: 1px solid #f0f0f0;
+        background: #fff;
+        cursor: pointer;
+      }
+      .font-row:hover { background: #fafafa; }
+      .family { flex: 0 0 150px; font-weight: 500; font-size: 13px; color: #333; }
+      .sample { flex: 0 0 180px; font-size: 13px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .source { flex: 0 0 70px; font-size: 11px; padding: 2px 4px; border-radius: 3px; text-align: center; font-weight: bold; }
+      .source.source-local { background: #c8e6c9; color: #2e7d32; }
+      .source.source-remote { background: #ffccbc; color: #d84315; }
+      .source.source-system { background: #e0e0e0; color: #666; }
+      .url { flex: 1; font-size: 11px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: monospace; }
+      .weight-style { flex: 0 0 90px; font-size: 11px; color: #999; }
+      .controls { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      button { padding: 6px 12px; font-size: 13px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; }
+      button:hover { background: #f0f0f0; border-color: #999; }
+      .table-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 4px;
+        background: #ddd;
+        font-weight: bold;
+        font-size: 12px;
+        border-bottom: 2px solid #999;
+        position: sticky;
+        top: 0;
+        color: #333;
+      }
+      .table-header > div { padding: 4px 0; }
+      .checkbox-col { flex: 0 0 30px; }
+      .family-col { flex: 0 0 150px; }
+      .sample-col { flex: 0 0 180px; }
+      .source-col { flex: 0 0 70px; text-align: center; }
+      .url-col { flex: 1; }
+      #table-container {
+        display: block;
+        overflow-x: auto;
+        border: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Fonts on this page</h1>
+    <input id="filter" type="search" placeholder="Filter by family name..." />
+    <div id="table-container" style="width: auto; min-width: 100%;">
+      <div class="table-header">
+        <div class="family-col">Family</div>
+        <div class="sample-col">Sample</div>
+        <div class="source-col">Source</div>
+        <div class="url-col">URL</div>
+        <div class="weight-col">Weight / Style</div>
+      </div>
+      <div id="fonts">Loading…</div>
+    </div>
+    <div class="controls">
+      <button id="copyAll">Copy All</button>
+      <button id="copyLocals">Copy Locals</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
+
